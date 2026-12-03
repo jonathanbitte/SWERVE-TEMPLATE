@@ -40,18 +40,16 @@ public final class Configs {
         .idleMode(IdleMode.kBrake)
         .smartCurrentLimit(20);   // 70 for SparkFlex
       turningConfig
-        .absoluteEncoder
+        .encoder
           // Do not invert the turning encoder, since the output shaft rotates in the same
           // direction as the steering motor in the EasySwerve Module.
-          .inverted(false)
           .positionConversionFactor(turningFactor) // radians
-          .velocityConversionFactor(turningFactor / 60.0) // radians per second
-          // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
-          .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);
+          .velocityConversionFactor(turningFactor / 60.0); // radians per second
+          
 
       turningConfig
         .closedLoop
-          .feedbackSensor(FeedbackSensor.kAbsoluteEncoder)
+          .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
           // These are example gains you may need to adjust them for your own robot!
           .pid(1, 0, 0)
           .outputRange(-1, 1)

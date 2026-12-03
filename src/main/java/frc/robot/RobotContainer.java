@@ -32,10 +32,10 @@ public class RobotContainer {
   // Controle genérico do piloto
   Joystick m_driverController = new Joystick(OIConstants.kDriverControllerPort);
 
-  // Índices dos eixos e botões (ajuste conforme a leitura na Driver Station)
-  private static final int kAxisLeftY = 1;
-  private static final int kAxisLeftX = 0;
-  private static final int kAxisRightX = 2; // Em alguns controles genéricos (estilo Xbox/PS) pode ser o eixo 4
+  // Índices dos eixos e botoes (ajuste conforme a leitura na Driver Station)
+  private static final int kAxisLeftY = 0;
+  private static final int kAxisLeftX = 2;
+  private static final int kAxisRightX = 1; // Em alguns controles genéricos (estilo Xbox/PS) pode ser o eixo 4
 
   private static final int kButtonSetX = 6;       // Ex: botão superior direito (R1/RB)
   private static final int kButtonZeroHeading = 8; // Ex: botão Start/Options
